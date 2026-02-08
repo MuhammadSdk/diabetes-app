@@ -71,7 +71,7 @@ if st.button("🔍 Cek Prediksi"):
         cols_to_scale = ['age', 'bmi', 'HbA1c_level', 'blood_glucose_level']
         # Kita copy agar aman
         final_data = input_data.copy()
-        final_data[cols_to_scale] = scaler.transform(input_data[cols_to_scale])
+        final_data[cols_to_scale] = scaler.transform(input_data[cols_to_scale].to_numpy())
         
         # Prediksi
         prediksi = model.predict(final_data)
@@ -83,4 +83,5 @@ if st.button("🔍 Cek Prediksi"):
             st.write(f"Tingkat Keyakinan Model: {probabilitas[0][1]*100:.2f}%")
         else:
             st.success(f"✅ **TIDAK BERISIKO DIABETES**")
+
             st.write(f"Tingkat Keyakinan Model: {probabilitas[0][0]*100:.2f}%")
